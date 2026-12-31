@@ -1,0 +1,124 @@
+{
+    "project_name": "Sugarcane Cultivation Analysis and Agricultural Land Resource Optimization System",
+    "dataset_information": {
+        "original_records": 31,
+        "processed_records": 90,
+        "total_districts": 30,
+        "training_records": 72,
+        "positive_area_training_records": 54,
+        "testing_records": 18,
+        "districts": [
+            "BAGALKOTE",
+            "BALLARI",
+            "BELAGAVI",
+            "BENGALURU - RURAL",
+            "BENGALURU - URBAN",
+            "BIDAR",
+            "CHAMARAJANAGAR",
+            "CHICKBALLAPUR",
+            "CHIKMAGALUR",
+            "CHITRADURGA",
+            "DAKSHINA KANNADA",
+            "DAVANAGERE",
+            "DHARWAD",
+            "GADAG",
+            "HASSAN",
+            "HAVERI",
+            "KALBURGI",
+            "KODAGU",
+            "KOLAR",
+            "KOPPAL",
+            "MANDYA",
+            "MYSURU",
+            "RAICHUR",
+            "RAMANAGARAM",
+            "SHIVAMOGGA",
+            "TUMAKURU",
+            "UDUPI",
+            "UTTARA KANNADA",
+            "VIJAYAPURA",
+            "YADGIR"
+        ],
+        "training_districts": [
+            "BAGALKOTE",
+            "BALLARI",
+            "BELAGAVI",
+            "BENGALURU - RURAL",
+            "BENGALURU - URBAN",
+            "BIDAR",
+            "CHAMARAJANAGAR",
+            "CHICKBALLAPUR",
+            "DAKSHINA KANNADA",
+            "DAVANAGERE",
+            "DHARWAD",
+            "GADAG",
+            "HASSAN",
+            "KALBURGI",
+            "KOLAR",
+            "KOPPAL",
+            "MANDYA",
+            "MYSURU",
+            "RAICHUR",
+            "SHIVAMOGGA",
+            "TUMAKURU",
+            "UDUPI",
+            "VIJAYAPURA",
+            "YADGIR"
+        ],
+        "testing_districts": [
+            "CHIKMAGALUR",
+            "CHITRADURGA",
+            "HAVERI",
+            "KODAGU",
+            "RAMANAGARAM",
+            "UTTARA KANNADA"
+        ],
+        "seasons": [
+            "Kharif",
+            "Rabi",
+            "Summer"
+        ]
+    },
+    "feature_columns": [
+        "log_area_before",
+        "Kharif",
+        "Rabi",
+        "Summer"
+    ],
+    "models": {
+        "ANN": {
+            "file": "model.h5",
+            "evaluation": {
+                "MAE": 0.30304549137751263,
+                "MSE": 0.5356554476723474,
+                "RMSE": 0.7318848595731076,
+                "R2_Score": 0.9999998290407779
+            }
+        },
+        "Random_Forest": {
+            "file": "model.pkl",
+            "evaluation": {
+                "MAE": 0.07577023182309064,
+                "MSE": 0.02980190988995292,
+                "RMSE": 0.1726322967754091,
+                "R2_Score": 0.9999999904884542
+            }
+        },
+        "Baseline": {
+            "correction_factor": 0.98,
+            "evaluation": {
+                "MAE": 0.08111111111108402,
+                "MSE": 0.026377777777756038,
+                "RMSE": 0.16241236953433086,
+                "R2_Score": 0.9999999915812966
+            }
+        }
+    },
+    "output_files": [
+        "model.h5",
+        "model.pkl",
+        "config.yaml",
+        "model_metadata.json"
+    ],
+    "limitations": "The supplied dataset contains zero yield and production values. Models estimate corrected sugarcane cultivation area rather than future crop production or yield."
+}

@@ -1,0 +1,41 @@
+project_name: Sugarcane Cultivation Analysis and Agricultural Land Resource Optimization
+  System
+dataset_path: C:\Users\sagni\Downloads\Sugarcane Cultivation Analysis and Agricultural
+  Land Resource Optimization System\Crop_SUGARCANE_PLANTED_Area_in_Hectares_Production_in_Tonnes_Yield_in_Kgs_Hectare.csv
+output_directory: C:\Users\sagni\Downloads\Sugarcane Cultivation Analysis and Agricultural
+  Land Resource Optimization System
+dataset:
+  total_records: 90
+  total_districts: 30
+  seasons:
+  - Kharif
+  - Rabi
+  - Summer
+features:
+- log_area_before
+- Kharif
+- Rabi
+- Summer
+target: area_after / area_before
+prediction_formula: area_before * predicted_correction_ratio
+preprocessing:
+  remove_state_total: true
+  log_transformation: true
+  season_encoding: One Hot Encoding
+  zero_area_prediction: 0
+training:
+  test_size: 0.2
+  random_state: 42
+  split_type: District Group Split
+ann_model:
+  file: model.h5
+  epochs: 100
+  batch_size: 8
+  optimizer: Adam
+  learning_rate: 0.001
+  loss: Mean Squared Error
+  output_activation: Sigmoid
+random_forest_model:
+  file: model.pkl
+  n_estimators: 200
+  min_samples_leaf: 2

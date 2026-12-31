@@ -1,0 +1,24 @@
+project_name: Sugarcane Cultivation Analysis and Agricultural Land Resource Optimization
+  System
+algorithm: Artificial Immune System
+optimization_method: Clonal Selection with Adaptive Hypermutation
+dataset_path: C:\Users\sagni\Downloads\Sugarcane Cultivation Analysis and Agricultural
+  Land Resource Optimization System\Crop_SUGARCANE_PLANTED_Area_in_Hectares_Production_in_Tonnes_Yield_in_Kgs_Hectare.csv
+feature_columns:
+- scaled_log_area_before
+- Kharif
+- Rabi
+- Summer
+log_transform: log1p(area_before) / 10
+fitness_function: Minimize training MAE in hectares
+baseline_correction: 0.98
+random_seed: 42
+population_size: 50
+maximum_iterations: 120
+elite_size: 10
+clones_per_elite: 8
+lower_bound: -4.0
+upper_bound: 4.0
+model_files:
+  h5: ais_model.h5
+  pkl: ais_model.pkl

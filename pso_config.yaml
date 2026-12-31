@@ -1,0 +1,27 @@
+project_name: Sugarcane Cultivation Analysis and Agricultural Land Resource Optimization
+  System
+algorithm: Particle Swarm Optimization
+dataset_path: C:\Users\sagni\Downloads\Sugarcane Cultivation Analysis and Agricultural
+  Land Resource Optimization System\Crop_SUGARCANE_PLANTED_Area_in_Hectares_Production_in_Tonnes_Yield_in_Kgs_Hectare.csv
+feature_columns:
+- scaled_log_area_before
+- Kharif
+- Rabi
+- Summer
+fitness_function: Minimize training MAE in hectares
+log_transform: log1p(area_before) / 10
+baseline_correction: 0.98
+random_seed: 42
+number_of_particles: 50
+maximum_iterations: 120
+inertia_start: 0.9
+inertia_end: 0.4
+cognitive_coefficient: 1.6
+social_coefficient: 1.6
+lower_bound: -4.0
+upper_bound: 4.0
+minimum_velocity: -0.3
+maximum_velocity: 0.3
+model_files:
+  h5: pso_model.h5
+  pkl: pso_model.pkl
